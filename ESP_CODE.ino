@@ -1,6 +1,7 @@
 /*
   DUCO Miner - ESP32 (80MHz Power Saving Mode)
   Slower but cooler and uses less power
+  really good btw!
 */
 
 #define WIFI_SSID     "your_wifi"
@@ -12,12 +13,12 @@
 #pragma GCC optimize ("-Ofast")
 #pragma GCC optimize ("-funroll-loops")
 
-#ifdef ESP32
+#ifdef ESP32    //if using you old esp32 
   #include <WiFi.h>
   #include <mbedtls/sha1.h>
   #define BOARD "ESP32"
   #define DUAL_CORE 1
-#elif defined(ESP8266)
+#elif defined(ESP8266) // if using esp8266, should be more popular ig
   #include <ESP8266WiFi.h>
   #include <bearssl/bearssl.h>
   #define BOARD "ESP8266"
@@ -78,7 +79,7 @@ void hexToBytes(const char* hex, uint8_t* bytes, int len) {
 }
 
 void connectWiFi() {
-  Serial.print("📡 WiFi: ");
+  Serial.print("📡 WiFi: ");   
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   int tries = 0;
@@ -251,7 +252,7 @@ void setup() {
   
   Serial.println("\n┌─────────────────────────────────────┐");
   Serial.println("│     DUCO Miner - 80MHz Mode         │");
-  Serial.println("└─────────────────────────────────────┘");
+  Serial.println("└─────────────────────────────────────┘"); //idk, unnecessary but lol
   
   #ifdef ESP32
     setCpuFrequencyMhz(80);  // <-- CHANGED TO 80MHz
@@ -285,7 +286,7 @@ void loop() {
   
   if (now - lastWifiCheck >= 5000) {
     checkWiFi();
-    lastWifiCheck = now;
+    lastWifiCheck = now;   //checking wifi, so no more problems and no shares woould go down the drain!
   }
   
   #ifndef ESP32
